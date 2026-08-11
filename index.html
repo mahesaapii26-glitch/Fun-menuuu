@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reac · Hub </title>
+    <!-- Font & Ikon -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 10% 20%, #0d0f1c, #05070e);
+            font-family: 'Inter', sans-serif;
+            padding: 1.2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* background bintang / partikel */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #8b9bff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 40px 70px, #a78bfa, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 50px 160px, #60a5fa, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 90px 40px, #c084fc, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 130px 80px, #f472b6, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 160px 30px, #a78bfa, rgba(0, 0, 0, 0));
+            background-size: 200px 200px;
+            background-repeat: repeat;
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* card utama */
+        .card {
+            position: relative;
+            z-index: 2;
+            background: rgba(12, 17, 29, 0.65);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-radius: 4rem;
+            padding: 3rem 2.8rem 2.8rem;
+            max-width: 780px;
+            width: 100%;
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 50px 90px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(167, 139, 250, 0.1);
+        }
+
+        /* header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 0.3rem;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #e0e7ff, #a5b4fc, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(167, 139, 250, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 i {
+            background: linear-gradient(135deg, #f472b6, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2.4rem;
+            filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.3));
+        }
+
+        .subhead {
+            text-align: center;
+            color: #8892b5;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding-bottom: 1.6rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .subhead i {
+            color: #818cf8;
+            font-size: 0.8rem;
+        }
+
+        .subhead .chip {
+            background: rgba(167, 139, 250, 0.08);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            border: 1px solid rgba(167, 139, 250, 0.1);
+            font-size: 0.7rem;
+            color: #b9c2e6;
+            letter-spacing: 0.3px;
+        }
+
+        /* grid tombol */
+        .tombol-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        .tombol {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(8, 12, 24, 0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 0.9rem 1.8rem 0.9rem 2rem;
+            border-radius: 100px;
+            transition: all 0.25s cubic-bezier(0.15, 1, 0.3, 1.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* efek glow garis tepi */
+        .tombol::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 100px;
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.15), rgba(96, 165, 250, 0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .tombol:hover::after {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.4), rgba(96, 165, 250, 0.2));
+        }
+
+        .tombol:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: rgba(167, 139, 250, 0.2);
+            box-shadow: 0 18px 35px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(167, 139, 250, 0.12);
+            background: rgba(22, 30, 52, 0.7);
+        }
+
+        .tombol:active {
+            transform: scale(0.96) translateY(0px);
+            transition-duration: 0.06s;
+        }
+
+        .tombol-kiri {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .tombol-kiri i {
+            font-size: 1.6rem;
+            width: 2.2rem;
+            text-align: center;
+            filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.2));
+            transition: 0.2s;
+        }
+
+        .tombol:hover .tombol-kiri i {
+            transform: scale(1.05);
+        }
+
+        .label-tombol {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.2px;
+            color: #f0f4ff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .badge-url {
+            font-size: 0.65rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            color: #8f9ac2;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            white-space: nowrap;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .tombol:hover .badge-url {
+            color: #b6c2ec;
+            border-color: rgba(167, 139, 250, 0.15);
+        }
+
+        .tombol-arrow {
+            color: #5a668a;
+            font-size: 1.1rem;
+            transition: 0.2s;
+            margin-left: 8px;
+        }
+
+        .tombol:hover .tombol-arrow {
+            color: #a5b4fc;
+            transform: translateX(6px);
+        }
+
+        /* warna aksen per tombol */
+        .tombol-1 .label-tombol {
+            color: #c4b5fd;
+        }
+        .tombol-1 i {
+            color: #a78bfa;
+        }
+
+        .tombol-2 .label-tombol {
+            color: #93c5fd;
+        }
+        .tombol-2 i {
+            color: #60a5fa;
+        }
+
+        .tombol-3 .label-tombol {
+            color: #f9a8d4;
+        }
+        .tombol-3 i {
+            color: #f472b6;
+        }
+
+        /* tombol "jadi bot" warna spesial */
+        .tombol-4 .label-tombol {
+            color: #a7f3d0;
+        }
+        .tombol-4 i {
+            color: #34d399;
+        }
+        .tombol-4 {
+            border-color: rgba(52, 211, 153, 0.08);
+        }
+        .tombol-4:hover {
+            border-color: rgba(52, 211, 153, 0.25);
+            box-shadow: 0 18px 35px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(52, 211, 153, 0.15);
+        }
+
+        /* tombol developer lebih menarik */
+        .tombol-3 {
+            background: linear-gradient(145deg, rgba(45, 25, 60, 0.5), rgba(20, 10, 35, 0.6));
+            border-color: rgba(244, 114, 182, 0.15);
+        }
+        .tombol-3:hover {
+            background: linear-gradient(145deg, rgba(60, 30, 80, 0.6), rgba(30, 15, 50, 0.7));
+            border-color: rgba(244, 114, 182, 0.35);
+            box-shadow: 0 18px 35px -8px rgba(0, 0, 0, 0.7), 0 0 20px rgba(244, 114, 182, 0.08);
+        }
+        .tombol-3 .badge-url {
+            color: #c9a0c9;
+        }
+
+        /* footer */
+        .footer-note {
+            margin-top: 2.8rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #4f5a7a;
+            letter-spacing: 0.6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            padding-top: 1.8rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-note span {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-note i {
+            color: #6d7aaa;
+        }
+
+        /* animasi glow */
+        .glow-pulse {
+            animation: pulseGlow 4s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 15px rgba(167, 139, 250, 0.02);
+            }
+            100% {
+                box-shadow: 0 0 40px rgba(167, 139, 250, 0.08);
+            }
+        }
+
+        /* responsive */
+        @media (max-width: 580px) {
+            .card {
+                padding: 2rem 1.2rem;
+                border-radius: 2.8rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+                gap: 6px;
+            }
+            .header h1 i {
+                font-size: 1.8rem;
+            }
+            .tombol {
+                padding: 0.7rem 1.2rem;
+                border-radius: 60px;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .tombol-kiri i {
+                font-size: 1.3rem;
+                width: 1.8rem;
+            }
+            .label-tombol {
+                font-size: 1rem;
+            }
+            .badge-url {
+                font-size: 0.55rem;
+                max-width: 90px;
+                padding: 0.1rem 0.7rem;
+            }
+            .tombol-arrow {
+                font-size: 0.9rem;
+            }
+            .subhead {
+                font-size: 0.8rem;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .tombol {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+                padding: 0.8rem 1.2rem;
+                border-radius: 40px;
+            }
+            .tombol-kiri {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .badge-url {
+                max-width: 100%;
+                align-self: flex-start;
+                margin-left: 2.8rem;
+            }
+            .tombol-arrow {
+                align-self: flex-end;
+                margin-top: -1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card glow-pulse">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>
+                <i class="fas fa-bolt"></i> reac·hub
+            </h1>
+        </div>
+        <div class="subhead">
+            <i class="fas fa-arrow-right"></i> akses cepat ke reac web
+            <i class="fas fa-arrow-left"></i>
+            <span class="chip"><i class="fas fa-circle" style="color: #34d399; font-size: 0.4rem; margin-right: 4px;"></i> 4 tombol</span>
+        </div>
+
+        <!-- TOMBOL GRID -->
+        <div class="tombol-grid">
+            <!-- 1. web reac 1 -->
+            <a href="https://auto-reaction.zxcoderid.web.id/" target="_blank" rel="noopener noreferrer" class="tombol tombol-1">
+                <div class="tombol-kiri">
+                    <i class="fas fa-rocket"></i>
+                    <span class="label-tombol">web reac 1</span>
+                </div>
+                <span class="badge-url">auto-reaction</span>
+                <i class="fas fa-chevron-right tombol-arrow"></i>
+            </a>
+
+            <!-- 2. reac ke 2 -->
+            <a href="https://react.nexapanel.my.id" target="_blank" rel="noopener noreferrer" class="tombol tombol-2">
+                <div class="tombol-kiri">
+                    <i class="fas fa-code-branch"></i>
+                    <span class="label-tombol">reac ke 2</span>
+                </div>
+                <span class="badge-url">nexapanel</span>
+                <i class="fas fa-chevron-right tombol-arrow"></i>
+            </a>
+
+            <!-- 3. developer (lebih menarik) -->
+            <a href="https://linktr.ee/Saapii" target="_blank" rel="noopener noreferrer" class="tombol tombol-3">
+                <div class="tombol-kiri">
+                    <i class="fas fa-user-astronaut"></i>
+                    <span class="label-tombol">developer</span>
+                </div>
+                <span class="badge-url">linktr.ee/Saapii</span>
+                <i class="fas fa-chevron-right tombol-arrow"></i>
+            </a>
+
+            <!-- 4. jadi bot (baru) -->
+            <a href="https://hinatasoft.com/jadibot" target="_blank" rel="noopener noreferrer" class="tombol tombol-4">
+                <div class="tombol-kiri">
+                    <i class="fas fa-robot"></i>
+                    <span class="label-tombol">jadi bot</span>
+                </div>
+                <span class="badge-url">hinatasoft/jadibot</span>
+                <i class="fas fa-chevron-right tombol-arrow"></i>
+            </a>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer-note">
+            <span><i class="fas fa-crown" style="color: #fbbf24;"></i> reac web</span>
+            <span><i class="fas fa-cube"></i> by saa</span>
+            <span><i class="fas fa-bolt" style="color: #a78bfa;"></i> 4 akses</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // efek klik halus pada semua tombol
+            const tombols = document.querySelectorAll('.tombol');
+            tombols.forEach(tombol => {
+                tombol.addEventListener('click', function(e) {
+                    this.style.transition = 'transform 0.08s cubic-bezier(0.2, 0.9, 0.4, 1)';
+                    this.style.transform = 'scale(0.96)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 90);
+                });
+            });
+
+            // console friendly
+            console.log('✨ Reac Hub · 4 tombol siap!');
+            console.log('1️⃣ web reac 1 → https://auto-reaction.zxcoderid.web.id/');
+            console.log('2️⃣ reac ke 2 → https://react.nexapanel.my.id');
+            console.log('3️⃣ developer → https://linktr.ee/Saapii');
+            console.log('4️⃣ jadi bot → https://hinatasoft.com/jadibot');
+        })();
+    </script>
+</body>
+</html>
